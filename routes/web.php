@@ -1,40 +1,60 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ProjectController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ProjectGalleryController;
-use App\Http\Controllers\SkillController;
-use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectGalleryController;
+use App\Http\Controllers\SkillController;
+
+// Halaman utama
 Route::get('/', function () {
     return view('welcome');
 });
 
+// Halaman informasi
 Route::view('/experience', 'experience')->name('experience');
 Route::view('/education', 'education')->name('education');
 
+// Portfolio publik
 Route::get('/projects', [PortfolioController::class, 'projects'])
     ->name('projects');
 
 Route::get('/projects/{slug}', [ProjectController::class, 'publicShow'])
     ->name('projects.public.show');
 
-Route::get('/projects/{slug}', [ProjectController::class, 'publicShow'])
-    ->name('projects.public.show');
+// Contact
+Route::get('/contact', [ContactController::class, 'create'])
+    ->name('contact');
 
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
+
+// Dashboard pengguna
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Pengelolaan project hanya bisa diakses oleh admin
+// Pengelolaan project hanya untuk admin
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/post/dashboard', [DashboardController::class, 'index'])
         ->name('post.dashboard');
 
+    // Admin Contacts
+    Route::get('/post/contacts', [ContactAdminController::class, 'index'])
+        ->name('post.contacts.index');
+
+    Route::get('/post/contacts/{id}', [ContactAdminController::class, 'show'])
+        ->name('post.contacts.show');
+
     Route::resource('/post/skills', SkillController::class);
 
+    // Gallery project
     Route::post('/post/projects/{project}/gallery', [ProjectGalleryController::class, 'store'])
         ->name('projects.gallery.store');
 
@@ -44,6 +64,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::put('/post/projects/{project}/gallery/{image}/caption', [ProjectGalleryController::class, 'updateCaption'])
         ->name('projects.gallery.updateCaption');
 
+    // Trash project
     Route::get('/post/projects/trash', [ProjectController::class, 'trash'])
         ->name('projects.trash');
 
@@ -53,10 +74,11 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/post/projects/{id}/force-delete', [ProjectController::class, 'forceDelete'])
         ->name('projects.forceDelete');
 
+    // CRUD project
     Route::resource('/post/projects', ProjectController::class);
 });
 
-// Profil dan halaman Profil Saya bisa diakses semua pengguna yang sudah login
+// Profil pengguna yang sudah login
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
@@ -71,4 +93,5 @@ Route::middleware('auth')->group(function () {
         ->name('profile.saya');
 });
 
+// Authentication
 require __DIR__.'/auth.php';

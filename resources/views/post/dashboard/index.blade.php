@@ -24,7 +24,7 @@
 
 
 {{-- Statistics --}}
-<div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+<div class="grid grid-cols-1 gap-5 md:grid-cols-4">
     <x-stat-card
         title="Total Projects"
         :value="$totalProjects"
@@ -70,6 +70,22 @@
         :value="$totalSkills"
         description="Jumlah skill"
         icon="S"
+        color="yellow"
+    />
+
+    <x-stat-card
+    title="Total Pesan"
+    :value="$totalContacts"
+    description="Seluruh pesan yang masuk"
+    icon="M"
+    color="blue"
+/>
+
+    <x-stat-card
+        title="Pesan Belum Dibaca"
+        :value="$unreadContacts"
+        description="Pesan yang belum dibuka"
+        icon="!"
         color="yellow"
     />
 </div>
