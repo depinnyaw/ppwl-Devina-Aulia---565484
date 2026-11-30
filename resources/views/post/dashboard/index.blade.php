@@ -1,9 +1,13 @@
-
 @extends('post.layouts.app')
 
 @section('title', 'Dashboard Admin')
 
 @section('content')
+@if (session('success'))
+    <div class="rounded-lg bg-green-50 p-4 text-sm text-green-700">
+        {{ session('success') }}
+    </div>
+@endif
 
 <div class="mx-auto max-w-7xl space-y-7">
 
@@ -89,6 +93,99 @@
         color="yellow"
     />
 </div>
+
+
+{{-- Cache dan Queue Monitoring --}}
+<div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+    {{-- Cache Status --}}
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">
+            Cache Driver
+        </p>
+
+        <h2 class="mt-2 text-2xl font-bold text-gray-900">
+            {{ strtoupper($cacheDriver) }}
+        </h2>
+
+        <p class="mt-2 text-sm text-gray-500">
+            Sistem penyimpanan cache yang digunakan.
+        </p>
+
+
+        <form action="{{ route('post.dashboard.clear-cache') }}" method="POST" class="mt-4">
+            @csrf
+
+            <button
+                type="submit"
+                onclick="return confirm('Yakin ingin membersihkan seluruh cache aplikasi?')"
+                class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">
+                Clear Cache
+            </button>
+        </form>
+
+
+<div class="mt-5 border-t border-gray-100 pt-4">
+    <h3 class="text-sm font-semibold text-gray-700 mb-3">
+        Status Cache Portfolio
+    </h3>
+
+    <div class="space-y-2">
+        @foreach ($cacheStatus as $key => $status)
+            <div class="flex items-center justify-between text-sm">
+                <span class="capitalize text-gray-600">
+                    {{ $key }}
+                </span>
+
+                @if ($status)
+                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                        Aktif
+                    </span>
+                @else
+                    <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700">
+                        Tidak Aktif
+                    </span>
+                @endif
+            </div>
+        @endforeach
+    </div>
+</div>
+
+
+    </div>
+
+    {{-- Pending Jobs --}}
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">
+            Pending Jobs
+        </p>
+
+        <h2 class="mt-2 text-2xl font-bold text-blue-600">
+            {{ $pendingJobs }}
+        </h2>
+
+        <p class="mt-2 text-sm text-gray-500">
+            Job yang masih menunggu diproses.
+        </p>
+    </div>
+
+    {{-- Failed Jobs --}}
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">
+            Failed Jobs
+        </p>
+
+        <h2 class="mt-2 text-2xl font-bold text-red-600">
+            {{ $failedJobs }}
+        </h2>
+
+        <p class="mt-2 text-sm text-gray-500">
+            Job yang gagal diproses.
+        </p>
+    </div>
+
+</div>
+
 
 {{-- Project per Category --}}
     <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-7">

@@ -3,12 +3,32 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Models\Project;
 use App\Models\Category;
 use App\Models\Technology;
+use App\Models\Skill;
 
 class PortfolioController extends Controller
 {
+    public function home()
+    {
+        $featured = Cache::remember('portfolio.featured', 1800, fn () =>
+            Project::with('category')
+                ->where('status', 'published')
+                ->where('is_featured', true)
+                ->latest()
+                ->take(6)
+                ->get()
+        );
+
+        $skills = Cache::remember('portfolio.skills', 3600, fn () =>
+            Skill::orderBy('name')->get()
+        );
+
+        return view('home', compact('featured', 'skills'));
+    }
+
     public function projects(Request $request)
     {
         $query = Project::with(['category', 'technologies'])
@@ -64,13 +84,14 @@ class PortfolioController extends Controller
         // Pagination
         $projects = $query->paginate(9)->withQueryString();
 
-        // Mengambil kategori
-        $categories = Category::orderBy('name')->get();
+        // Cache kategori (modul halaman 8)
+        $categories = Cache::remember('portfolio.categories', 3600, fn () =>
+            Category::orderBy('name')->get()
+        );
 
-        // Mengambil technology
+        // Technology tetap dinamis
         $technologies = Technology::orderBy('name')->get();
 
-        // Jumlah hasil pencarian
         $totalResults = $projects->total();
 
         return view('projects', compact(
@@ -80,4 +101,40 @@ class PortfolioController extends Controller
             'totalResults'
         ));
     }
+
+
+public function experience()
+{
+    $experiences = Cache::remember('portfolio.experiences', 3600, fn () => [
+        [
+            'category' => 'Organization',
+            'title' => 'Humas & Media — UKM Taekwondo UGM',
+            'period' => '2026 – Sekarang',
+            'description' => 'Berkontribusi dalam kegiatan publikasi dan media, termasuk pembuatan desain visual untuk kebutuhan organisasi.',
+        ],
+        [
+            'category' => 'Organization',
+            'title' => 'Dokumentasi Desain eDiting (DDD) — UGMTC',
+            'period' => '2026',
+            'description' => 'Berkontribusi dalam pengerjaan desain untuk kebutuhan dokumentasi dan publikasi kegiatan.',
+        ],
+    ]);
+
+    return view('experience', compact('experiences'));
+}
+
+public function education()
+{
+    $educations = Cache::remember('portfolio.educations', 3600, fn () => [
+        [
+            'category' => 'Higher Education',
+            'institution' => 'Universitas Gadjah Mada',
+            'program' => 'D4 Teknologi Rekayasa Perangkat Lunak',
+            'period' => '2025 – Sekarang',
+        ],
+    ]);
+
+    return view('education', compact('educations'));
+}
+
 }

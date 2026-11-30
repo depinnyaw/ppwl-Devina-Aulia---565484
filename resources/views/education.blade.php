@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -39,22 +38,32 @@
             </p>
         </div>
 
-        <div class="bg-white border border-gray-200 rounded-2xl p-7 shadow-sm">
-            <p class="text-sm text-blue-600 font-semibold">
-                Higher Education
-            </p>
+        <div class="space-y-6">
 
-            <h2 class="text-xl font-bold text-gray-900 mt-2">
-                Universitas Gadjah Mada
-            </h2>
+            @forelse ($educations as $education)
+                <div class="bg-white border border-gray-200 rounded-2xl p-7 shadow-sm">
+                    <p class="text-sm text-blue-600 font-semibold">
+                        {{ $education['category'] }}
+                    </p>
 
-            <p class="text-gray-600 mt-2">
-                D4 Teknologi Rekayasa Perangkat Lunak
-            </p>
+                    <h2 class="text-xl font-bold text-gray-900 mt-2">
+                        {{ $education['institution'] }}
+                    </h2>
 
-            <p class="text-gray-500 text-sm mt-2">
-                2025 – Sekarang
-            </p>
+                    <p class="text-gray-600 mt-2">
+                        {{ $education['program'] }}
+                    </p>
+
+                    <p class="text-gray-500 text-sm mt-2">
+                        {{ $education['period'] }}
+                    </p>
+                </div>
+            @empty
+                <p class="text-gray-500">
+                    Belum ada riwayat pendidikan.
+                </p>
+            @endforelse
+
         </div>
     </main>
 

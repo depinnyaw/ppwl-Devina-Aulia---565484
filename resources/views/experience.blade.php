@@ -41,43 +41,29 @@
 
         <div class="space-y-6">
 
-            <div class="bg-white border border-gray-200 rounded-2xl p-7 shadow-sm">
-                <p class="text-sm text-blue-600 font-semibold">
-                    Organization
+            @forelse ($experiences as $experience)
+                <div class="bg-white border border-gray-200 rounded-2xl p-7 shadow-sm">
+                    <p class="text-sm text-blue-600 font-semibold">
+                        {{ $experience['category'] }}
+                    </p>
+
+                    <h2 class="text-xl font-bold text-gray-900 mt-2">
+                        {{ $experience['title'] }}
+                    </h2>
+
+                    <p class="text-gray-500 text-sm mt-1">
+                        {{ $experience['period'] }}
+                    </p>
+
+                    <p class="text-gray-600 mt-4 leading-relaxed">
+                        {{ $experience['description'] }}
+                    </p>
+                </div>
+            @empty
+                <p class="text-gray-500">
+                    Belum ada pengalaman.
                 </p>
-
-                <h2 class="text-xl font-bold text-gray-900 mt-2">
-                    Humas & Media — UKM Taekwondo UGM
-                </h2>
-
-                <p class="text-gray-500 text-sm mt-1">
-                    2026 – Sekarang
-                </p>
-
-                <p class="text-gray-600 mt-4 leading-relaxed">
-                    Berkontribusi dalam kegiatan publikasi dan media,
-                    termasuk pembuatan desain visual untuk kebutuhan organisasi.
-                </p>
-            </div>
-
-            <div class="bg-white border border-gray-200 rounded-2xl p-7 shadow-sm">
-                <p class="text-sm text-blue-600 font-semibold">
-                    Organization
-                </p>
-
-                <h2 class="text-xl font-bold text-gray-900 mt-2">
-                    Dokumentasi Desain eDiting (DDD) — UGMTC
-                </h2>
-
-                <p class="text-gray-500 text-sm mt-1">
-                    2026
-                </p>
-
-                <p class="text-gray-600 mt-4 leading-relaxed">
-                    Berkontribusi dalam pengerjaan desain untuk kebutuhan
-                    dokumentasi dan publikasi kegiatan.
-                </p>
-            </div>
+            @endforelse
 
         </div>
     </main>

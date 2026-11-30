@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 use App\Models\Project;
 use App\Models\Category;
 use App\Models\Technology;
@@ -123,6 +124,9 @@ public function index()
         // Menghubungkan project dengan teknologi
         $project->technologies()->attach($technologyIds);
 
+        // Menghapus cache featured projects
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.index')
             ->with('success', 'Project berhasil ditambahkan.');
     }
@@ -226,6 +230,9 @@ public function index()
         // Memperbarui relasi teknologi
         $project->technologies()->sync($technologyIds);
 
+        // Menghapus cache featured projects
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.index')
             ->with('success', 'Project berhasil diperbarui.');
     }
@@ -247,6 +254,9 @@ public function index()
 
         $project->delete();
 
+        // Menghapus cache featured projects
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.index')
             ->with('success', 'Project beserta seluruh gambarnya berhasil dihapus.');
     }
@@ -266,6 +276,8 @@ public function index()
 
         $project->restore();
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.trash')
             ->with('success', 'Project berhasil dipulihkan.');
     }
@@ -280,6 +292,8 @@ public function index()
         }
 
         $project->forceDelete();
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.trash')
             ->with('success', 'Project berhasil dihapus secara permanen.');

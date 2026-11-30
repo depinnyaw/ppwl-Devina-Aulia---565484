@@ -12,13 +12,20 @@ use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\SkillController;
 
 // Halaman utama
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PortfolioController::class, 'home'])
+    ->name('home');
+
+// Halaman About
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
 
 // Halaman informasi
-Route::view('/experience', 'experience')->name('experience');
-Route::view('/education', 'education')->name('education');
+Route::get('/experience', [PortfolioController::class, 'experience'])
+    ->name('experience');
+
+Route::get('/education', [PortfolioController::class, 'education'])
+    ->name('education');
 
 // Portfolio publik
 Route::get('/projects', [PortfolioController::class, 'projects'])
@@ -44,6 +51,8 @@ Route::get('/dashboard', function () {
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/post/dashboard', [DashboardController::class, 'index'])
         ->name('post.dashboard');
+     Route::post('/post/dashboard/clear-cache', [DashboardController::class, 'clearCache'])
+        ->name('post.dashboard.clear-cache');
 
     // Admin Contacts
     Route::get('/post/contacts', [ContactAdminController::class, 'index'])
