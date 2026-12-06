@@ -10,6 +10,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\SkillController;
+use App\Http\Controllers\CategoryController;
 
 // Halaman utama
 Route::get('/', [PortfolioController::class, 'home'])
@@ -85,6 +86,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // CRUD project
     Route::resource('/post/projects', ProjectController::class);
+
+    //Category 
+     Route::resource('/post/categories', CategoryController::class)
+        ->only(['index', 'edit', 'update']);
 });
 
 // Profil pengguna yang sudah login

@@ -22,6 +22,7 @@
         ['Projects',       'projects.index',      ['projects.index', 'projects.create', 'projects.edit', 'projects.show']],
         ['Trash Projects', 'projects.trash',      ['projects.trash']],
         ['Skills',         'skills.index',        ['skills.*']],
+        ['Kategori',       'categories.index',    ['categories.*']],
         ['Pesan Masuk',    'post.contacts.index', ['post.contacts.*']],
         ['Profil Saya',    'profile.saya',        ['profile.saya']],
     ];
