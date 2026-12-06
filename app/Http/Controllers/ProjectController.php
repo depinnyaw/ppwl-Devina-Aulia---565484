@@ -79,6 +79,7 @@ public function index()
 
         'short_description' => 'nullable|string|max:255',
         'project_date' => 'nullable|date',
+        'status' => 'required|in:draft,published',
         'is_featured' => 'sometimes|boolean',
         'project_url' => 'nullable|url|max:255',
         'repository_url' => 'nullable|url|max:255',
@@ -106,7 +107,7 @@ public function index()
         }
 
         $validatedData['slug'] = $slug;
-        $validatedData['status'] = 'published';
+        $validatedData['is_featured'] = $request->boolean('is_featured');
 
         // Upload thumbnail
         if ($request->hasFile('thumbnail')) {
@@ -174,6 +175,7 @@ public function index()
 
         'short_description' => 'nullable|string|max:255',
         'project_date' => 'nullable|date',
+        'status' => 'required|in:draft,published',
         'is_featured' => 'sometimes|boolean',
         'project_url' => 'nullable|url|max:255',
         'repository_url' => 'nullable|url|max:255',
@@ -191,6 +193,9 @@ public function index()
     ]);
 
         $project = Project::findOrFail($id);
+
+        // Checkbox yang tidak dicentang tidak dikirim browser, jadi harus diubah ke false
+        $validatedData['is_featured'] = $request->boolean('is_featured');
 
         // Membuat slug baru jika judul berubah
         if ($project->title !== $validatedData['title']) {
@@ -242,23 +247,15 @@ public function index()
     {
         $project = Project::findOrFail($id);
 
-        // Hapus thumbnail
-        if ($project->thumbnail) {
-            Storage::disk('public')->delete($project->thumbnail);
-        }
-
-        // Hapus gambar gallery
-        foreach ($project->images as $image) {
-            Storage::disk('public')->delete($image->image);
-        }
-
+        // Soft delete: file gambar sengaja TIDAK dihapus supaya project
+        // masih utuh saat dipulihkan dari Trash. File baru dihapus di forceDelete().
         $project->delete();
 
         // Menghapus cache featured projects
         Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.index')
-            ->with('success', 'Project beserta seluruh gambarnya berhasil dihapus.');
+            ->with('success', 'Project dipindahkan ke Trash.');
     }
 
     // Menampilkan project yang dihapus
@@ -290,6 +287,13 @@ public function index()
         if ($project->thumbnail) {
             Storage::disk('public')->delete($project->thumbnail);
         }
+
+        // Hapus juga file gallery (baris tabelnya ikut terhapus saat forceDelete)
+        foreach ($project->images as $image) {
+            Storage::disk('public')->delete($image->image);
+        }
+
+        $project->images()->delete();
 
         $project->forceDelete();
 

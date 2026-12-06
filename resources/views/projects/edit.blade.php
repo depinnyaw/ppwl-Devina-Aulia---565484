@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('post.layouts.app')
 
 @section('title', 'Edit Project')
 
@@ -49,6 +49,8 @@
                 >{{ old('description', $project->description) }}</textarea>
             </div>
 
+            @include('projects._extra-fields', ['project' => $project])
+
             {{-- Tanggal Project --}}
             <div class="mb-4">
                 <label for="project_date"
@@ -60,7 +62,7 @@
                     type="date"
                     name="project_date"
                     id="project_date"
-                    value="{{ old('project_date', $project->project_date) }}"
+                    value="{{ old('project_date', $project->project_date?->format('Y-m-d')) }}"
                     class="w-full rounded border border-gray-300 px-3 py-2 text-sm"
                 >
 

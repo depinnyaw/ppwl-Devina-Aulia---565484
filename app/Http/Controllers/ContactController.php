@@ -17,10 +17,10 @@ class ContactController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'    => 'required|max:100',
+            'name'    => 'required|string|max:100',
             'email'   => 'required|email|max:100',
-            'subject' => 'nullable|max:200',
-            'message' => 'required|min:10',
+            'subject' => 'nullable|string|max:200',
+            'message' => 'required|string|min:10|max:5000',
         ]);
 
         $contact = Contact::create($validated);

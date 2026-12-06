@@ -3,85 +3,85 @@
 @section('title', 'Home')
 
 @section('content')
-    <div class="space-y-10">
+    <div class="space-y-24">
 
-        {{-- Welcome --}}
-        <div class="rounded-xl bg-white p-8 shadow-sm">
-            <h1 class="text-4xl font-bold text-gray-800">
-                Welcome to My Portfolio
+        {{-- Intro --}}
+        <section class="max-w-3xl">
+            <p class="eyebrow">Portfolio</p>
+
+            <h1 class="mt-4 text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-6xl">
+                Devina Aulia<br class="hidden sm:block"> Tri Kurnia
             </h1>
 
-            <p class="mt-4 text-gray-600">
-                Halo! Selamat datang di portfolio saya.
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-gray-600">
+                Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak.
             </p>
-        </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="{{ route('projects') }}" class="btn-primary">Lihat Project</a>
+                <a href="{{ route('contact') }}" class="btn-ghost">Hubungi Saya</a>
+            </div>
+        </section>
 
         {{-- Featured Projects --}}
         <section>
-            <h2 class="mb-5 text-2xl font-bold text-gray-800">
-                Featured Projects
-            </h2>
+            <div class="section-head">
+                <h2 class="text-xl font-semibold text-gray-900">Project Unggulan</h2>
+                <a href="{{ route('projects') }}" class="link-accent text-sm">Semua project &rarr;</a>
+            </div>
 
             @if ($featured->isNotEmpty())
                 <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($featured as $project)
-                        <div class="rounded-xl bg-white p-5 shadow-sm">
+                        <a href="{{ route('projects.public.show', $project->slug) }}" class="card">
                             @if ($project->thumbnail)
-                                <img
-                                    src="{{ asset('storage/' . $project->thumbnail) }}"
-                                    alt="{{ $project->title }}"
-                                    class="mb-4 h-48 w-full rounded-lg object-cover"
-                                >
+                                <img src="{{ asset('storage/' . $project->thumbnail) }}"
+                                     alt="{{ $project->title }}"
+                                     loading="lazy"
+                                     class="h-44 w-full border-b border-gray-200 object-cover">
+                            @else
+                                <div class="flex h-44 items-center justify-center border-b border-gray-200 bg-gray-50 text-sm text-gray-400">
+                                    Belum ada thumbnail
+                                </div>
                             @endif
 
-                            <h3 class="text-lg font-semibold text-gray-800">
-                                {{ $project->title }}
-                            </h3>
+                            <div class="flex flex-1 flex-col p-5">
+                                @if ($project->category)
+                                    <p class="eyebrow">{{ $project->category->name }}</p>
+                                @endif
 
-                            <p class="mt-2 text-sm text-gray-600">
-                                {{ $project->short_description }}
-                            </p>
+                                <h3 class="mt-2 text-lg font-semibold text-gray-900">{{ $project->title }}</h3>
 
-                            @if ($project->category)
-                                <span class="mt-3 inline-block text-sm text-blue-600">
-                                    {{ $project->category->name }}
-                                </span>
-                            @endif
+                                @if ($project->short_description)
+                                    <p class="mt-2 text-sm leading-relaxed text-gray-600">{{ $project->short_description }}</p>
+                                @endif
 
-                            <a
-                                href="{{ route('projects') }}"
-                                class="mt-4 block text-sm font-semibold text-blue-600 hover:underline"
-                            >
-                                Lihat Project
-                            </a>
-                        </div>
+                                <span class="mt-auto pt-5 text-sm font-medium text-[#1e3a8a]">Lihat detail &rarr;</span>
+                            </div>
+                        </a>
                     @endforeach
                 </div>
             @else
-                <p class="text-gray-500">
-                    Belum ada project unggulan.
-                </p>
+                <p class="text-gray-500">Belum ada project unggulan.</p>
             @endif
         </section>
 
         {{-- Skills --}}
         <section>
-            <h2 class="mb-5 text-2xl font-bold text-gray-800">
-                My Skills
-            </h2>
+            <div class="section-head">
+                <h2 class="text-xl font-semibold text-gray-900">Skills</h2>
+            </div>
 
             @if ($skills->isNotEmpty())
-                <div class="flex flex-wrap gap-3">
+                <ul class="flex flex-wrap gap-2">
                     @foreach ($skills as $skill)
-                        <span class="rounded-lg bg-white px-4 py-2 text-sm text-gray-700 shadow-sm">
+                        <li class="rounded border border-gray-200 px-3.5 py-1.5 text-sm text-gray-700">
                             {{ $skill->name }}
-                        </span>
+                        </li>
                     @endforeach
-                </div>
+                </ul>
             @else
-                <p class="text-gray-500">
-                    Belum ada skill yang ditambahkan.
-                </p>
+                <p class="text-gray-500">Belum ada skill yang ditambahkan.</p>
             @endif
         </section>
 

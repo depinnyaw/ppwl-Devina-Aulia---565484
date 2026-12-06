@@ -41,11 +41,12 @@ class ProjectController extends Controller
         return ProjectResource::collection($projects);
     }
 
-    public function show($id)
+    public function show(Project $project)
     {
-        $project = Project::with(['category', 'technologies'])
-            ->where('status', 'published')
-            ->findOrFail($id);
+        // Route memakai {project:slug}, jadi $project sudah ditemukan lewat slug.
+        abort_unless($project->status === 'published', 404);
+
+        $project->load(['category', 'technologies']);
 
         return new ProjectResource($project);
     }

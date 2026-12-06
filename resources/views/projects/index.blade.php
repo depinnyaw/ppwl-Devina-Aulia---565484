@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('post.layouts.app')
 
 @section('title', 'Projects')
 
@@ -15,10 +15,17 @@
                 </p>
             </div>
 
-            <a href="{{ route('projects.trash') }}"
-               class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
-                Trash Projects
-            </a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('projects.trash') }}"
+                   class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
+                    Trash Projects
+                </a>
+
+                <a href="{{ route('projects.create') }}"
+                   class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    + Tambah Project
+                </a>
+            </div>
         </div>
 
         {{-- Notifikasi --}}

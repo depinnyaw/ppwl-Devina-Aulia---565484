@@ -28,7 +28,13 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('projects.index', absolute: false));
+        // Admin langsung ke dashboard admin; akun lain ke halaman dashboard biasa
+        // (halaman admin akan menolak mereka dengan 403).
+        $home = $request->user()->role === 'admin'
+            ? route('post.dashboard', absolute: false)
+            : route('dashboard', absolute: false);
+
+        return redirect()->intended($home);
     }
 
     /**

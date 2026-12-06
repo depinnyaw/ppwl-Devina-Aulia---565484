@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class Project extends Model
 {
+    use HasFactory;
     use SoftDeletes;
 
     protected $fillable = [
@@ -23,6 +25,14 @@ class Project extends Model
         'repository_url',
         'thumbnail',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'project_date' => 'date',
+            'is_featured' => 'boolean',
+        ];
+    }
 
     public function scopePublished($query)
     {

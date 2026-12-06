@@ -10,31 +10,35 @@ return new class extends Migration
     {
         Schema::table('projects', function (Blueprint $table) {
 
-            $table->string('short_description')->nullable();
+            // Migrasi ini hanya menambah kolom yang belum ada, supaya aman
+            // dijalankan setelah migrasi detail sebelumnya (tidak error duplikat).
+            if (! Schema::hasColumn('projects', 'short_description')) {
+                $table->string('short_description')->nullable();
+            }
 
-            $table->date('project_date')->nullable();
+            if (! Schema::hasColumn('projects', 'project_date')) {
+                $table->date('project_date')->nullable();
+            }
 
-            $table->boolean('is_featured')->default(false);
+            if (! Schema::hasColumn('projects', 'is_featured')) {
+                $table->boolean('is_featured')->default(false);
+            }
 
-            $table->string('project_url')->nullable();
+            if (! Schema::hasColumn('projects', 'project_url')) {
+                $table->string('project_url')->nullable();
+            }
 
-            $table->string('repository_url')->nullable();
+            if (! Schema::hasColumn('projects', 'repository_url')) {
+                $table->string('repository_url')->nullable();
+            }
 
         });
     }
 
     public function down(): void
     {
-        Schema::table('projects', function (Blueprint $table) {
+        // Kolom-kolom ini dimiliki migrasi add_detail_columns (dijalankan lebih dulu),
+        // jadi rollback-nya cukup dilakukan di sana. Tidak ada yang dihapus di sini.
 
-            $table->dropColumn([
-                'short_description',
-                'project_date',
-                'is_featured',
-                'project_url',
-                'repository_url',
-            ]);
-
-        });
     }
 };

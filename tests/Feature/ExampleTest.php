@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    // Halaman Home membaca tabel skills & projects, jadi database tes harus dimigrasi.
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */

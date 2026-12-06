@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('post.layouts.app')
 
 @section('title', 'Tambah Project')
 
@@ -47,6 +47,8 @@
                     class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 >{{ old('description') }}</textarea>
             </div>
+
+            @include('projects._extra-fields', ['project' => null])
 
             {{-- Tanggal Project --}}
             <div class="mb-4">

@@ -1,20 +1,19 @@
-@extends('layouts.app')
+@extends('layouts.public')
 
 @section('title', 'Projects')
 
 @section('content')
 
-<div class="max-w-7xl mx-auto px-6 py-10">
-
     {{-- Header --}}
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">
-        My Projects
+    <p class="eyebrow">Karya</p>
+    <h1 class="mt-4 mb-10 text-4xl font-semibold text-gray-900 sm:text-5xl">
+        Projects
     </h1>
 
     {{-- Search, Filter, dan Sorting --}}
     <form method="GET"
           action="{{ route('projects') }}"
-          class="flex flex-wrap gap-3 mb-6">
+          class="mb-6 flex flex-wrap gap-3">
 
         {{-- Search --}}
         <input
@@ -22,12 +21,12 @@
             name="search"
             value="{{ request('search') }}"
             placeholder="Cari project..."
-            class="border border-gray-300 rounded-lg px-4 py-2"
+            class="field w-auto"
         >
 
         {{-- Filter Kategori --}}
         <select name="category"
-                class="border border-gray-300 rounded-lg px-4 py-2">
+                class="field w-auto">
 
             <option value="">Semua kategori</option>
 
@@ -44,7 +43,7 @@
 
         {{-- Filter Technology --}}
         <select name="technology"
-                class="border border-gray-300 rounded-lg px-4 py-2">
+                class="field w-auto">
 
             <option value="">Semua teknologi</option>
 
@@ -61,7 +60,7 @@
 
         {{-- Sorting --}}
         <select name="sort"
-                class="border border-gray-300 rounded-lg px-4 py-2">
+                class="field w-auto">
 
             <option value=""
                 @selected(!request('sort'))>
@@ -92,89 +91,80 @@
 
         {{-- Tombol Cari --}}
         <button type="submit"
-                class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+                class="btn-primary">
             Cari
         </button>
 
         {{-- Reset --}}
         <a href="{{ route('projects') }}"
-           class="border border-gray-300 px-5 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+           class="btn-ghost">
             Reset
         </a>
 
     </form>
 
     {{-- Jumlah Hasil --}}
-    <p class="text-sm text-gray-500 mb-5">
+    <p class="mb-6 text-sm text-gray-500">
         {{ $totalResults }} hasil ditemukan.
     </p>
 
     {{-- Daftar Project --}}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 
         @forelse ($projects as $project)
 
-            <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <a href="{{ route('projects.public.show', $project->slug) }}" class="card">
 
                 {{-- Thumbnail --}}
                 @if ($project->thumbnail)
                     <img
                         src="{{ asset('storage/' . $project->thumbnail) }}"
                         alt="{{ $project->title }}"
-                        class="w-full h-48 object-cover"
+                        loading="lazy"
+                        class="h-44 w-full border-b border-gray-200 object-cover"
                     >
                 @else
-                    <div class="flex h-48 items-center justify-center bg-gray-100 text-gray-400">
+                    <div class="flex h-44 items-center justify-center border-b border-gray-200 bg-gray-50 text-sm text-gray-400">
                         Belum ada thumbnail
                     </div>
                 @endif
 
                 {{-- Informasi Project --}}
-                <div class="p-5">
+                <div class="flex flex-1 flex-col p-5">
 
-                    <h2 class="text-xl font-bold text-gray-800">
+                    <div class="flex items-baseline justify-between gap-3">
+                        @if ($project->category)
+                            <p class="eyebrow">{{ $project->category->name }}</p>
+                        @else
+                            <span></span>
+                        @endif
+
+                        @if ($project->project_date)
+                            <p class="text-xs text-gray-500">{{ $project->project_date->format('M Y') }}</p>
+                        @endif
+                    </div>
+
+                    <h2 class="mt-2 text-lg font-semibold text-gray-900">
                         {{ $project->title }}
                     </h2>
 
-                    <p class="text-gray-600 mt-2">
-                        {{ $project->short_description ?? $project->description }}
+                    <p class="mt-2 text-sm leading-relaxed text-gray-600">
+                        {{ $project->short_description ?: \Illuminate\Support\Str::limit($project->description, 120) }}
                     </p>
 
-                    {{-- Tanggal Project --}}
-                    @if ($project->project_date)
-                        <p class="text-xs text-gray-500 mt-2">
-                            Tanggal:
-                            {{ $project->project_date }}
-                        </p>
+                    @if ($project->technologies->isNotEmpty())
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            @foreach ($project->technologies as $technology)
+                                <span class="tag">{{ $technology->name }}</span>
+                            @endforeach
+                        </div>
                     @endif
 
-                    {{-- Kategori --}}
-                    @if ($project->category)
-                        <span class="inline-block mt-3 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">
-                            {{ $project->category->name }}
-                        </span>
-                    @endif
-
-                    {{-- Technology --}}
-                    <div class="mt-3 flex flex-wrap gap-2">
-                        @foreach ($project->technologies as $technology)
-                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">
-                                {{ $technology->name }}
-                            </span>
-                        @endforeach
-                    </div>
-
-                    {{-- Detail --}}
-                    <a
-                        href="{{ route('projects.public.show', $project->slug) }}"
-                        class="inline-block mt-5 text-blue-600 font-medium hover:underline"
-                    >
-                        Lihat Detail
-                    </a>
+                    <span class="mt-auto pt-5 text-sm font-medium text-[#1e3a8a]">Lihat detail &rarr;</span>
 
                 </div>
 
-            </div>
+            </a>
 
         @empty
 
@@ -190,7 +180,5 @@
     <div class="mt-8">
         {{ $projects->links() }}
     </div>
-
-</div>
 
 @endsection

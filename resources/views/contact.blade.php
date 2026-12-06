@@ -1,64 +1,90 @@
-@extends('layouts.app')
+@extends('layouts.public')
 
 @section('title', 'Contact')
 
 @section('content')
-<div class="max-w-3xl mx-auto py-10 px-4">
-    <h1 class="text-2xl font-bold mb-6">Contact Us</h1>
+@php
+    $channels = [
+        ['Email',     'devinaaulia.t.k@gmail.com',  'mailto:devinaaulia.t.k@gmail.com'],
+        ['LinkedIn',  'in/devinaauliatk',           'https://www.linkedin.com/in/devinaauliatk/'],
+        ['Instagram', '@dvinnedd',                  'https://www.instagram.com/dvinnedd/'],
+    ];
+    $label = 'mb-1 block text-sm font-medium text-gray-900';
+@endphp
 
-    @if (session('success'))
-        <div class="bg-green-100 text-green-700 p-4 rounded mb-4">
-            {{ session('success') }}
-        </div>
-    @endif
+<div class="grid gap-12 md:grid-cols-5 md:gap-16">
 
-    <form action="{{ route('contact.store') }}" method="POST">
-        @csrf
+    {{-- Info kontak --}}
+    <div class="md:col-span-2">
+        <h1 class="text-3xl font-semibold text-gray-900 sm:text-4xl">Hubungi Saya</h1>
 
-        <div class="mb-4">
-            <label for="name">Nama</label>
-            <input type="text" name="name" id="name"
-                value="{{ old('name') }}"
-                class="w-full border rounded p-2">
-            @error('name')
-                <p class="text-red-500">{{ $message }}</p>
-            @enderror
-        </div>
+        <p class="mt-4 leading-relaxed text-gray-600">
+            Ada pertanyaan atau ingin berkolaborasi? Kirim pesan lewat formulir,
+            atau hubungi saya langsung.
+        </p>
 
-        <div class="mb-4">
-            <label for="email">Email</label>
-            <input type="email" name="email" id="email"
-                value="{{ old('email') }}"
-                class="w-full border rounded p-2">
-            @error('email')
-                <p class="text-red-500">{{ $message }}</p>
-            @enderror
-        </div>
+        <dl class="mt-8 divide-y divide-gray-200 border-y border-gray-200 text-sm">
+            @foreach ($channels as [$name, $text, $url])
+                <div class="flex items-center justify-between gap-4 py-3">
+                    <dt class="text-gray-500">{{ $name }}</dt>
+                    <dd>
+                        <a href="{{ $url }}"
+                           @if (! str_starts_with($url, 'mailto:')) target="_blank" rel="noopener noreferrer" @endif
+                           class="link-accent break-all">{{ $text }}</a>
+                    </dd>
+                </div>
+            @endforeach
+        </dl>
+    </div>
 
-        <div class="mb-4">
-            <label for="subject">Subjek</label>
-            <input type="text" name="subject" id="subject"
-                value="{{ old('subject') }}"
-                class="w-full border rounded p-2">
-            @error('subject')
-                <p class="text-red-500">{{ $message }}</p>
-            @enderror
-        </div>
+    {{-- Formulir --}}
+    <div class="md:col-span-3">
+        @if (session('success'))
+            <div class="mb-6 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800" role="status">
+                {{ session('success') }}
+            </div>
+        @endif
 
-        <div class="mb-4">
-            <label for="message">Pesan</label>
-            <textarea name="message" id="message"
-                class="w-full border rounded p-2"
-                rows="5">{{ old('message') }}</textarea>
-            @error('message')
-                <p class="text-red-500">{{ $message }}</p>
-            @enderror
-        </div>
+        <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
+            @csrf
 
-        <button type="submit"
-            class="bg-blue-600 text-white px-4 py-2 rounded">
-            Kirim Pesan
-        </button>
-    </form>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="name" class="{{ $label }}">Nama</label>
+                    <input type="text" name="name" id="name" value="{{ old('name') }}" required maxlength="100" class="field">
+                    @error('name')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="email" class="{{ $label }}">Email</label>
+                    <input type="email" name="email" id="email" value="{{ old('email') }}" required maxlength="100" class="field">
+                    @error('email')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div>
+                <label for="subject" class="{{ $label }}">Subjek <span class="font-normal text-gray-400">(opsional)</span></label>
+                <input type="text" name="subject" id="subject" value="{{ old('subject') }}" maxlength="200" class="field">
+                @error('subject')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="message" class="{{ $label }}">Pesan</label>
+                <textarea name="message" id="message" rows="5" required minlength="10" maxlength="5000" class="field">{{ old('message') }}</textarea>
+                @error('message')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <button type="submit" class="btn-primary">Kirim Pesan</button>
+        </form>
+    </div>
+
 </div>
 @endsection

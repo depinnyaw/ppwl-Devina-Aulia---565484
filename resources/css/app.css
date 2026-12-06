@@ -1,3 +1,41 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+[x-cloak] { display: none !important; }
+
+@layer base {
+    body {
+        font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-feature-settings: 'ss01', 'cv11';
+    }
+    h1, h2, h3 { letter-spacing: -0.02em; }
+}
+
+/* Gaya portfolio publik: putih, datar, satu warna aksen (navy #1e3a8a) */
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded bg-[#1e3a8a] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#172b6b] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a8a] focus-visible:ring-offset-2;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-800 transition-colors hover:border-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a8a] focus-visible:ring-offset-2;
+    }
+    .link-accent {
+        @apply font-medium text-[#1e3a8a] underline-offset-4 hover:underline;
+    }
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.14em] text-[#1e3a8a];
+    }
+    .card {
+        @apply flex flex-col overflow-hidden rounded border border-gray-200 bg-white transition-colors hover:border-gray-900;
+    }
+    .tag {
+        @apply rounded border border-gray-200 px-2 py-0.5 text-xs text-gray-600;
+    }
+    .field {
+        @apply w-full rounded border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 focus:border-[#1e3a8a] focus:outline-none focus:ring-1 focus:ring-[#1e3a8a];
+    }
+    .section-head {
+        @apply mb-8 flex items-baseline justify-between border-b border-gray-200 pb-3;
+    }
+}
