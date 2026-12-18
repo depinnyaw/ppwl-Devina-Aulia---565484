@@ -1,59 +1,236 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Portofolio (PPW Lanjut)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web portofolio pribadi berbasis **Laravel 12**. Pengunjung dapat melihat
+daftar project, mencari dan memfilter, membuka detail project beserta galerinya,
+serta mengirim pesan lewat form kontak. Admin mengelola semua data lewat panel `/post`.
 
-## About Laravel
+- Nama: Devina Aulia
+- NIM: 25/565484/SV/26956
+- Mata kuliah: Praktikum Pemrograman Web Lanjut (SVPL214305)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Domain dan Field Khusus
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Domain aplikasi ini adalah **portofolio project**. Di panduan UAS disebut "item",
+di aplikasi ini bernama **Project** (tabel `projects`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Field khusus domain (hanya ada di domain portofolio):
 
-## Learning Laravel
+| Field | Fungsi |
+| ----- | ------ |
+| `project_date` | Tanggal project dikerjakan |
+| `project_url` | Link demo project |
+| `repository_url` | Link repository project |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Fitur
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Pengunjung**
+- Beranda, halaman Experience, Education, dan Contact
+- Daftar project dengan pagination (9 per halaman)
+- Search judul dan deskripsi, filter kategori, filter teknologi, dan sorting.
+  Semua parameter tetap ada di URL saat pindah halaman (`withQueryString()`)
+- Detail project dengan galeri gambar
+- Form kontak dengan validasi, rate limit, dan notifikasi lewat Job (queue)
 
-## Laravel Sponsors
+**Admin** (`/post`, wajib login dan role admin)
+- Dashboard: total project, total kategori, total teknologi, project terbaru, pesan belum dibaca
+- CRUD project: validasi upload thumbnail, penggantian thumbnail menghapus file lama,
+  galeri multi gambar, soft delete (trash, restore, hapus permanen)
+- Pengelolaan skill, pengelolaan nama kategori, dan pesan masuk
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Teknis**
+- REST API dengan API Resource dan rate limit
+- Cache untuk data halaman publik (dibuang saat data diubah)
+- Queue memakai driver database
+- Feature test (PHPUnit)
+- Docker Compose (app, queue worker, database)
 
-### Premium Partners
+## Teknologi
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Laravel 12, PHP 8.2+, MySQL/MariaDB, Blade, Tailwind CSS, Vite, Docker Compose.
 
-## Contributing
+## Instalasi (Lokal)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+git clone <url-repository>
+cd ppw2-portfolio
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+Atur koneksi database di `.env` (`DB_CONNECTION`, `DB_DATABASE`, `DB_USERNAME`,
+`DB_PASSWORD`), lalu:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-## Security Vulnerabilities
+Di terminal lain, jalankan worker queue:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan queue:work
+```
 
-## License
+Pastikan `QUEUE_CONNECTION=database` di `.env`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Admin Contoh
+
+Hanya dibuat di lingkungan lokal (`APP_ENV=local`):
+
+| Email | Password |
+| ----- | -------- |
+| admin@example.com | password123 |
+
+Di server (production) akun admin dibuat dari `ADMIN_NAME`, `ADMIN_EMAIL`, dan
+`ADMIN_PASSWORD` di file `.env` server, lalu `php artisan db:seed --force`.
+
+## Endpoint API
+
+| Method | Endpoint | Keterangan |
+| ------ | -------- | ---------- |
+| GET | `/api/projects` | Daftar project (paginasi) |
+| GET | `/api/projects/{slug}` | Detail satu project |
+| GET | `/api/categories` | Daftar kategori beserta jumlah project |
+| GET | `/api/tags` | Daftar teknologi (tag) beserta jumlah project |
+
+Rate limit: API 60 request per menit per IP. Form kontak (`POST /contact`) 3 request
+per menit per IP; request ke-4 mendapat HTTP 429.
+
+## Menjalankan Test
+
+```bash
+php artisan test
+```
+
+## Catatan Deployment
+
+Aplikasi di-deploy dengan **Docker Compose** ke server praktikum. Tiga service:
+
+| Service | Peran |
+| ------- | ----- |
+| `app` | Apache + PHP + Laravel (document root `public/`) |
+| `queue` | `php artisan queue:work`, memproses job kontak |
+| `db` | MariaDB 11.4 (hanya diakses app dan queue) |
+
+URL server: http://43.133.145.99:8018
+
+Langkah singkat di server:
+
+```bash
+git clone -b perbaikan-deploy <url-repository> portfolio-565484
+cd portfolio-565484
+# buat file .env production (APP_ENV=production, APP_DEBUG=false, DB_HOST=db, dst.)
+docker compose up -d --build
+docker compose exec -u www-data app php artisan migrate --force
+docker compose exec -u www-data app php artisan db:seed --force
+docker compose exec -u www-data app php artisan optimize
+```
+
+Urutan `db:seed` sebelum `optimize` disengaja, karena seeder admin membaca
+`ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari `.env`.
+
+Deploy ulang: `git pull`, `docker compose up -d --build`, `migrate --force`, `optimize`.
+
+## ERD
+
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ PROJECTS : "mengelompokkan"
+    PROJECTS ||--o{ PROJECT_IMAGES : "memiliki galeri"
+    PROJECTS ||--o{ PROJECT_TECHNOLOGY : "memakai"
+    TECHNOLOGIES ||--o{ PROJECT_TECHNOLOGY : "dipakai oleh"
+
+    CATEGORIES {
+        bigint id PK
+        string name
+        string slug UK
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECTS {
+        bigint id PK
+        bigint category_id FK
+        string title
+        string slug UK
+        string short_description
+        mediumText description
+        string thumbnail
+        enum status
+        date project_date
+        boolean is_featured
+        string project_url
+        string repository_url
+        timestamp deleted_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECT_IMAGES {
+        bigint id PK
+        bigint project_id FK
+        string image
+        string caption
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TECHNOLOGIES {
+        bigint id PK
+        string name
+        string slug UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECT_TECHNOLOGY {
+        bigint id PK
+        bigint project_id FK
+        bigint technology_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        string role
+        string profile_photo
+    }
+
+    CONTACTS {
+        bigint id PK
+        string name
+        string email
+        string subject
+        text message
+        boolean is_read
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SKILLS {
+        bigint id PK
+        string name
+        string category
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+Tabel `PROJECT_TECHNOLOGY` adalah tabel pivot relasi banyak-ke-banyak antara project dan
+teknologi (pasangan `project_id` dan `technology_id` bersifat unik).
+Tabel `USERS`, `CONTACTS`, dan `SKILLS` berdiri sendiri (tidak punya foreign key).
+Tabel bawaan framework (`jobs`, `failed_jobs`, `cache`, `sessions`) tidak digambar.
+
+## Video UAS
+
+- Video demo dan bedah kode: <link>
