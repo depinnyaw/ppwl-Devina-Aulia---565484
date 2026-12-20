@@ -17,8 +17,8 @@ Field khusus domain (hanya ada di domain portofolio):
 
 | Field | Fungsi |
 | ----- | ------ |
-| `project_date` | Tanggal project dikerjakan |
-| `project_url` | Link demo project |
+| `project_date` | Tanggal project dikerjakan | 
+| `project_url` | Link demo project | 
 | `repository_url` | Link repository project |
 
 ## Fitur
@@ -116,7 +116,7 @@ Aplikasi di-deploy dengan **Docker Compose** ke server praktikum. Tiga service:
 | `queue` | `php artisan queue:work`, memproses job kontak |
 | `db` | MariaDB 11.4 (hanya diakses app dan queue) |
 
-URL server: http://43.133.145.99:8018
+URL server: http://43.173.28.249:8018
 
 Langkah singkat di server:
 
@@ -233,4 +233,4 @@ Tabel bawaan framework (`jobs`, `failed_jobs`, `cache`, `sessions`) tidak digamb
 
 ## Video UAS
 
-- Video demo dan bedah kode: <link>
+- Video demo dan bedah kode: https://drive.google.com/drive/folders/18g89oLDA3pfUa10WH0xB5uI23c3YAz6b
